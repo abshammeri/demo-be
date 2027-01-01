@@ -40,4 +40,4 @@ Anyone who can open the site can add notes, so do not put real data in it.
     php artisan test
 
 ## Versions to test with
-`v1.0.0` is blue and `v1.1.0` is green. `v1.2.0` is purple and can also save files. `develop` is orange.
+`v1.0.0` is blue and `v1.1.0` is green. `v1.2.0` is purple and can also save files. `develop` is orange. `v1.3.0` is teal.

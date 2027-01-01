@@ -1,6 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 
-const accent = 'text-purple-700';
+const accent = 'text-teal-700';
 
 export default function Home({ info, notes }) {
     const form = useForm({ body: '', file: null });

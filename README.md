@@ -27,6 +27,7 @@ on a release). The bucket must already exist:
     FILESYSTEM_DISK=s3
     AWS_ENDPOINT=http://... AWS_USE_PATH_STYLE_ENDPOINT=true
     AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... AWS_DEFAULT_REGION=... AWS_BUCKET=...
+    AWS_ROOT=...                # optional folder in the bucket
 
 Optional build argument `SOURCE_COMMIT`: the commit to show on the page.
 

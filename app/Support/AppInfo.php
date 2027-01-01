@@ -13,6 +13,7 @@ class AppInfo
             'version' => config('app.version'),
             'commit' => config('app.commit'),
             'database' => DB::connection()->getDriverName(),
+            'storage' => config('filesystems.default'),
             'notes' => Note::count(),
         ];
     }

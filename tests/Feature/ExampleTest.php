@@ -2,7 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Note;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -24,6 +27,24 @@ class ExampleTest extends TestCase
             ->component('Home')
             ->where('info.version', config('app.version'))
             ->where('notes.0.body', 'hello'));
+    }
+
+    public function test_a_file_is_saved_and_can_be_downloaded(): void
+    {
+        Storage::fake();
+
+        $this->post('/notes', [
+            'body' => 'with a file',
+            'file' => UploadedFile::fake()->createWithContent('hello.txt', 'from storage'),
+        ])->assertRedirect();
+
+        $response = $this->get('/notes/'.Note::sole()->id.'/file')->assertDownload('hello.txt');
+        $this->assertSame('from storage', $response->streamedContent());
+    }
+
+    public function test_note_without_a_file_has_nothing_to_download(): void
+    {
+        $this->get('/notes/'.Note::create(['body' => 'no file'])->id.'/file')->assertNotFound();
     }
 
     public function test_empty_note_is_refused(): void

@@ -21,6 +21,13 @@ Settings for PostgreSQL (MySQL works the same with `mysql` and `3306`):
     DB_CONNECTION=pgsql
     DB_HOST=... DB_PORT=5432 DB_DATABASE=... DB_USERNAME=... DB_PASSWORD=...
 
+Settings for saving files in S3-compatible storage (without them, files stay on the container's own disk and are lost
+on a release). The bucket must already exist:
+
+    FILESYSTEM_DISK=s3
+    AWS_ENDPOINT=http://... AWS_USE_PATH_STYLE_ENDPOINT=true
+    AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... AWS_DEFAULT_REGION=... AWS_BUCKET=...
+
 Optional build argument `SOURCE_COMMIT`: the commit to show on the page.
 
 Anyone who can open the site can add notes, so do not put real data in it.
@@ -32,4 +39,4 @@ Anyone who can open the site can add notes, so do not put real data in it.
     php artisan test
 
 ## Versions to test with
-`v1.0.0` is blue and `v1.1.0` is green. `develop` is orange.
+`v1.0.0` is blue and `v1.1.0` is green. `v1.2.0` is purple and can also save files. `develop` is orange.
